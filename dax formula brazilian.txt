@@ -1,0 +1,89 @@
+DimDate = 
+1. DimDate = 
+ADDCOLUMNS(
+    CALENDAR(
+        MIN('public bi_sales'[purchase_date]),
+        MAX('public bi_sales'[purchase_date])
+    ),
+    "Year", YEAR([Date]),
+    "Month No", MONTH([Date]),
+    "Month", FORMAT([Date], "MMM"),
+    "Year-Month", FORMAT([Date], "YYYY-MM"),
+    "Quarter", "Q" & FORMAT([Date], "Q"),
+    "Weekday No", WEEKDAY([Date], 2),
+    "Weekday", FORMAT([Date], "DDD"),
+    "Month Start", DATE(YEAR([Date]), MONTH([Date]), 1)
+)
+
+BASE MEASURE 
+2.Revenue := SUM ( 'public bi_sales'[price] )
+
+ 3.Freight := SUM ( 'public bi_sales'[freight_value] )
+
+4. GMV = [Revenue] + [Freight]
+
+5. Orders := DISTINCTCOUNT ( 'public bi_sales'[order_id] )
+
+6. Customers := DISTINCTCOUNT ( 'public bi_sales'[customer_id] )
+
+7. Items Sold := COUNTROWS ( 'public bi_sales' )
+
+8. AOV := DIVIDE ( [Revenue], [Orders] )
+ 
+9. Items per Order := DIVIDE ( [Items Sold], [Orders] )
+
+10. Avg Rating := AVERAGE ( 'public bi_fact_sales'[review_score] 
+
+11. Delivered Orders = 
+  CALCULATE ( [Orders], 'public bi_sales'[order_status] = "delivered" )
+
+
+TIME MEASURE 
+
+1. Revenue YTD := TOTALYTD ( [Revenue], DimDate[Date] )
+
+2.Revenue LY :=
+CALCULATE ( [Revenue], SAMEPERIODLASTYEAR ( DimDate[Date] ) )
+
+3.YoY % := DIVIDE ( [Revenue] - [Revenue LY], [Revenue LY] )
+
+4. Rolling 30D Revenue :=
+CALCULATE(
+    [Revenue],
+    DATESINPERIOD ( DimDate[Date], MAX ( DimDate[Date] ), -30, DAY )
+)
+
+-- Review Sentiment Measures --
+
+1.Positive Reviews % :=
+DIVIDE(
+    CALCULATE( COUNTROWS('public bi_sales'), 'public bi_sales'[review_score] >= 4 ),
+    CALCULATE( COUNTROWS('public bi_sales'), NOT ISBLANK('public bi_sales'[review_score]) )
+)
+
+2.Negative Reviews % :=
+DIVIDE(
+    CALCULATE( COUNTROWS('public bi_sales'), 'public bi_sales'[reviews_score] <= 2 ),
+    CALCULATE( COUNTROWS('public bi_sales'), NOT ISBLANK('public bi_sales'[reviews_score]) )
+)
+
+-- Payments Measures--
+
+1.Payment Value =  SUM('public bi_sales'[payment_value])
+
+2.Avg Installments := AVERAGE ( 'public bi_sales'[payment_installments] )
+
+--Delivery & Logistics -- 
+
+1. Avg Delivery Days :=
+   AVERAGE ( 'public bi_sales'[delivery_days] )
+
+
+2.  Late % := DIVIDE( [Late Orders], [Delivered Orders] )
+
+--Seller 
+
+1. Sellers := DISTINCTCOUNT ( 'public bi_sales'[seller_id] )
+
+2. Revenue per Seller := DIVIDE ( [Revenue], [Sellers] )
+
