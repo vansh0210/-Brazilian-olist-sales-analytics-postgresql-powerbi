@@ -301,24 +301,7 @@ Power BI	Data visualization and dashboard development
 DAX	KPI and calculated measure development
 Power Query	Data transformation and preparation
 CSV	Source data format
-📁 Repository Structure
-Olist-Sales-Analytics/
-│
-├── README.md
-│
-├── SQL/
-│   └── Olist_Project_All_SQL.sql
-│
-├── PowerBI/
-│   ├── Olist_Sales_Analytics.pbix
-│   ├── DAX_Measures.txt
-│   └── Power_Query_M.txt
-│
-└── Screenshots/
-    ├── dashboard_overview.png
-    ├── sales_analysis.png
-    └── delivery_analysis.png
-    
+
 9.  Business Value
 
 This project demonstrates how raw e-commerce data can be transformed into a complete Business Intelligence solution.
