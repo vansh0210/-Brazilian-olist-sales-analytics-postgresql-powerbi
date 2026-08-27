@@ -372,5 +372,5 @@ Business insights
 
 10. Screen shots/Demos 
 Show What Dashboard Looks Like 
-Example- 
+Example- (https://github.com/vansh0210/-Brazilian-olist-sales-analytics-postgresql-powerbi/blob/main/power%20bi%20ss.png)
 
